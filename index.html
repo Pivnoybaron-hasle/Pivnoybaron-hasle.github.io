@@ -1,1 +1,27 @@
-Privet
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://<project-ref>.supabase.co";
+  const SUPABASE_KEY = "<publishable-or-anon-key>";
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function addRecord() {
+    const { data, error } = await client
+      .from("название_таблицы")
+      .insert({
+        name: "Алексей",
+        email: "alex@example.com"
+      })
+      .select();
+
+    if (error) {
+      console.error("Ошибка вставки:", error.message);
+      return;
+    }
+
+    console.log("Добавленная запись:", data);
+  }
+
+  addRecord();
+</script>
